@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below.
+title: valkey-footprint
+abstract: "Find out which key prefixes use the memory of a Valkey or Redis server, and which keys never expire"
+type: software
+authors:
+  - given-names: Fernando
+    family-names: Dilland
+    website: https://fernandodilland.com
+repository-code: https://github.com/fernandodilland/valkey-footprint
+license: MIT
+version: 1.0.0
+date-released: "2026-12-29"

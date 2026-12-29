@@ -1,0 +1,51 @@
+[package]
+name = "valkey-footprint"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.88"
+description = "Find out which key prefixes use the memory of a Valkey or Redis server, and which keys never expire"
+authors = ["Fernando Dilland"]
+license = "MIT"
+repository = "https://github.com/fernandodilland/valkey-footprint"
+documentation = "https://docs.rs/valkey-footprint"
+readme = "README.md"
+keywords = ["valkey", "redis", "memory", "ttl", "analysis"]
+categories = ["database", "command-line-utilities", "development-tools::profiling"]
+exclude = [".github/", "docs/"]
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
+
+[features]
+default = ["client", "tls"]
+## Scan a server through the `redis` crate, and build the command-line program.
+client = ["dep:redis"]
+## Accept `rediss://` addresses.
+tls = ["client", "redis/tls-rustls", "redis/tls-rustls-webpki-roots"]
+## Serialize the report with serde.
+serde = ["dep:serde"]
+
+[dependencies]
+redis = { version = "1", default-features = false, optional = true }
+serde = { version = "1", features = ["derive"], optional = true }
+
+[dev-dependencies]
+proptest = "1"
+serde_json = "1"
+
+[[bin]]
+name = "valkey-footprint"
+required-features = ["client"]
+
+[[test]]
+name = "server"
+required-features = ["client"]
+
+[lints.rust]
+missing_docs = "warn"
+unsafe_code = "forbid"
+
+[lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+cast_precision_loss = "allow"
